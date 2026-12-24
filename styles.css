@@ -1,0 +1,788 @@
+/* ==========================================================================
+   MUHAMMED KHALID ABD ELRASOUL — ELECTRICAL BIM PORTFOLIO
+   Design Blend: Style 03 (Carbon Bento BIM OS + Emerald)
+               × Style 05 (Parametric 3D Isometric Cyan / Violet Labs & Projects)
+   ========================================================================== */
+
+:root {
+  /* Style 03 — Carbon Bento BIM OS */
+  --bg: #0B0F12;
+  --bg-elevated: #0F151A;
+  --bg-card: #131A20;
+  --bg-hover: #19232C;
+  --border: #1E2A33;
+  --border-strong: #2B3B47;
+  --text: #E5EEF4;
+  --text-muted: #91A4B3;
+  --text-dim: #667988;
+  --accent: #10B981;          /* Style 03 Signal Emerald */
+  --accent-strong: #059669;
+  --accent-soft: rgba(16, 185, 129, 0.14);
+  --accent-text: #04150E;
+
+  /* Style 05 — Parametric 3D Lab Accents (Projects, Scripts & Electrical Lab) */
+  --lab-bg: #0D0C14;
+  --lab-card: #151324;
+  --lab-border: #2A2644;
+  --cyan: #22D3EE;
+  --cyan-soft: rgba(34, 211, 238, 0.13);
+  --violet: #8B5CF6;
+  --violet-soft: rgba(139, 92, 246, 0.15);
+
+  --ok: #10B981;
+  --ok-soft: rgba(16, 185, 129, 0.14);
+  --danger: #F43F5E;
+  --danger-soft: rgba(244, 63, 94, 0.14);
+  --sheet-bg: #F8FAFC;
+  --shadow: 0 20px 55px rgba(0, 0, 0, 0.5);
+  --radius: 16px;
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace;
+}
+
+html.light {
+  --bg: #F5F7FA;
+  --bg-elevated: #EDF1F6;
+  --bg-card: #FFFFFF;
+  --bg-hover: #F1F5F9;
+  --border: #DCE3EC;
+  --border-strong: #B8C4D4;
+  --text: #0F172A;
+  --text-muted: #475569;
+  --text-dim: #64748B;
+  --accent: #059669;
+  --accent-strong: #047857;
+  --accent-soft: rgba(5, 150, 105, 0.1);
+  --accent-text: #FFFFFF;
+
+  --lab-bg: #F3F2FA;
+  --lab-card: #FFFFFF;
+  --lab-border: #D5D0EE;
+  --cyan: #0284C7;
+  --cyan-soft: rgba(2, 132, 199, 0.1);
+  --violet: #7C3AED;
+  --violet-soft: rgba(124, 58, 237, 0.1);
+
+  --ok: #059669;
+  --ok-soft: rgba(5, 150, 105, 0.12);
+  --danger: #DC2626;
+  --danger-soft: rgba(220, 38, 38, 0.12);
+  --sheet-bg: #FFFFFF;
+  --shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.08), transparent 34%),
+    radial-gradient(circle at 88% 22%, rgba(34, 211, 238, 0.07), transparent 34%);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.mono { font-family: var(--font-mono); }
+.container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+/* Parametric Isometric Surface (Style 05 sections) */
+.iso-section {
+  background-color: var(--lab-bg);
+  background-image:
+    linear-gradient(30deg, rgba(34, 211, 238, 0.055) 1px, transparent 1px),
+    linear-gradient(150deg, rgba(139, 92, 246, 0.065) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Navigation */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  height: 66px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), var(--cyan));
+  color: #04150E;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 900;
+}
+.brand-sub {
+  display: block;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.nav-links { display: flex; align-items: center; gap: 2px; }
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--text); background: var(--bg-card); }
+.nav-actions { display: flex; align-items: center; gap: 8px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--text);
+  text-decoration: none;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--bg-hover); border-color: var(--accent); }
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+.btn-primary:hover {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: var(--accent-text);
+}
+.btn-cyber {
+  background: linear-gradient(90deg, var(--cyan), var(--violet));
+  color: #080B14;
+  border: none;
+}
+.btn-cyber:hover { filter: brightness(1.08); }
+.btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+.kbd {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+}
+
+/* Sections */
+section { padding: 68px 0; border-bottom: 1px solid var(--border); }
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.iso-section .section-kicker { color: var(--cyan); }
+.section-kicker::before {
+  content: "";
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+}
+.section-title {
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin: 0 0 10px;
+}
+.section-lead {
+  color: var(--text-muted);
+  font-size: 15px;
+  max-width: 700px;
+  margin: 0 0 30px;
+}
+
+/* Hero — Style 03 Bento OS Layout */
+.hero { padding: 44px 0 56px; }
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.06fr 0.94fr;
+  gap: 18px;
+  align-items: stretch;
+}
+.bento-hero-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow);
+}
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  background: var(--accent-soft);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 16px;
+  width: fit-content;
+}
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+.hero h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin: 0 0 12px;
+}
+.hero h1 span {
+  background: linear-gradient(90deg, var(--accent), var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero-role { font-size: 16.5px; font-weight: 600; color: var(--text); margin: 0 0 10px; }
+.hero-desc { color: var(--text-muted); font-size: 14.5px; margin: 0 0 22px; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 22px; }
+.metrics-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.metric-box {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+}
+.metric-val {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1.1;
+}
+.metric-lbl { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+
+/* Interactive Power Flow Card (Style 05 Parametric Window) */
+.power-card {
+  background: var(--lab-card);
+  border: 1px solid var(--lab-border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+.power-card-head {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--lab-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--cyan);
+  background: rgba(13, 12, 20, 0.55);
+}
+.power-canvas-wrap {
+  position: relative;
+  padding: 14px;
+  background: var(--lab-bg);
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+#powerCanvas {
+  width: 100%;
+  height: 310px;
+  display: block;
+  border-radius: 10px;
+}
+.power-legend {
+  padding: 12px 16px;
+  border-top: 1px solid var(--lab-border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Capabilities — Bento Cards */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.pillar-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.pillar-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+.pillar-num {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.pillar-card h3 { margin: 0 0 10px; font-size: 18px; }
+.pillar-card p { margin: 0 0 14px; font-size: 13.5px; color: var(--text-muted); }
+.tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+.tag-accent {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  color: var(--accent);
+}
+.iso-section .tag-accent {
+  background: var(--cyan-soft);
+  border-color: color-mix(in srgb, var(--cyan) 45%, transparent);
+  color: var(--cyan);
+}
+
+/* Projects Master-Detail — Style 05 Parametric Lab Styling */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.filter-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--lab-border);
+  background: var(--lab-card);
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.filter-btn.active, .filter-btn:hover {
+  background: linear-gradient(90deg, var(--cyan), var(--violet));
+  color: #080B14;
+  border-color: transparent;
+}
+.projects-layout {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+.project-list {
+  background: var(--lab-card);
+  border: 1px solid var(--lab-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  max-height: 690px;
+  overflow-y: auto;
+}
+.project-item {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--lab-border);
+  padding: 14px 16px;
+  cursor: pointer;
+  color: var(--text);
+  transition: background 0.14s ease;
+  display: block;
+}
+.project-item:last-child { border-bottom: none; }
+.project-item:hover { background: rgba(34, 211, 238, 0.06); }
+.project-item.active {
+  background: linear-gradient(90deg, var(--cyan-soft), var(--violet-soft));
+  border-left: 3px solid var(--cyan);
+}
+.project-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--cyan);
+  margin-bottom: 4px;
+}
+.project-item-name { font-weight: 700; font-size: 14px; margin-bottom: 3px; }
+.project-item-sub { font-size: 12px; color: var(--text-muted); }
+
+.project-detail {
+  background: var(--lab-card);
+  border: 1px solid var(--lab-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.sheet-stage {
+  background: var(--sheet-bg);
+  position: relative;
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--lab-border);
+  overflow: hidden;
+}
+.sheet-stage img {
+  width: 100%;
+  max-height: 440px;
+  object-fit: contain;
+  display: block;
+  cursor: zoom-in;
+}
+.sheet-caption {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: rgba(13, 12, 20, 0.88);
+  color: #F1F5F9;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  backdrop-filter: blur(6px);
+}
+.zoom-hint {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(13, 12, 20, 0.85);
+  color: #22D3EE;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  border: 1px solid rgba(34, 211, 238, 0.45);
+}
+.thumb-strip {
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--lab-bg);
+  border-bottom: 1px solid var(--lab-border);
+  overflow-x: auto;
+}
+.thumb-btn {
+  border: 2px solid transparent;
+  border-radius: 8px;
+  padding: 0;
+  background: var(--sheet-bg);
+  cursor: pointer;
+  overflow: hidden;
+  width: 78px;
+  height: 52px;
+  flex-shrink: 0;
+  opacity: 0.72;
+  transition: all 0.15s ease;
+}
+.thumb-btn.active, .thumb-btn:hover { opacity: 1; border-color: var(--cyan); }
+.thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.project-body { padding: 22px 24px; }
+.project-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 16px 0;
+}
+.meta-cell {
+  background: var(--lab-bg);
+  border: 1px solid var(--lab-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.meta-cell-k { font-family: var(--font-mono); font-size: 10.5px; color: var(--violet); text-transform: uppercase; }
+.meta-cell-v { font-size: 13px; font-weight: 700; margin-top: 2px; }
+.project-bullets { margin: 14px 0 18px; padding-left: 18px; color: var(--text-muted); font-size: 13.8px; }
+.project-bullets li { margin-bottom: 6px; }
+
+/* Scripts & Automation — Bento + Parametric Node Feel */
+.sim-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 24px;
+}
+.sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.sim-pane {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+.fixture-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin: 12px 0; }
+.fx-cell {
+  height: 22px;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  transition: all 0.14s ease;
+}
+.fx-cell.done-manual { background: rgba(145, 164, 179, 0.4); border-color: var(--text-muted); }
+.fx-cell.done-script { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 10px var(--accent-soft); }
+
+.scripts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.script-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.16s ease;
+}
+.script-card:hover { border-color: var(--accent); }
+.script-media {
+  position: relative;
+  height: 170px;
+  background: #090C10;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  text-align: center;
+  overflow: hidden;
+}
+.script-media video { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+.play-badge {
+  position: relative;
+  z-index: 2;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+}
+.script-body { padding: 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+.script-body h4 { margin: 0 0 6px; font-size: 15px; }
+.script-body p { margin: 0; font-size: 12.8px; color: var(--text-muted); }
+
+/* Electrical Lab — Style 05 Parametric Lab */
+.lab-grid { display: grid; grid-template-columns: 380px 1fr; gap: 20px; align-items: start; }
+.lab-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.iso-section .lab-panel {
+  background: var(--lab-card);
+  border-color: var(--lab-border);
+}
+.slider-group { margin-bottom: 16px; }
+.slider-head { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 6px; }
+.slider-head strong { font-family: var(--font-mono); color: var(--cyan); }
+input[type="range"] { width: 100%; accent-color: var(--cyan); cursor: pointer; }
+.lab-results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+.lab-stat {
+  background: var(--lab-bg);
+  border: 1px solid var(--lab-border);
+  border-radius: 10px;
+  padding: 12px;
+}
+.lab-stat-val { font-family: var(--font-mono); font-size: 17px; font-weight: 800; color: var(--text); }
+.lab-stat-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.sld-stage {
+  background: var(--sheet-bg);
+  border: 1px solid var(--lab-border);
+  border-radius: 12px;
+  padding: 14px;
+  color: #0F172A;
+}
+
+/* Experience Gantt Timeline */
+.gantt-wrap {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 18px;
+}
+.gantt-bar-row {
+  display: grid;
+  grid-template-columns: 235px 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+.gantt-bar-row:hover, .gantt-bar-row.active { background: var(--bg-hover); }
+.gantt-track {
+  height: 26px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+}
+.gantt-fill {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  border-radius: 5px;
+  background: var(--border-strong);
+  transition: background 0.16s ease;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gantt-bar-row.active .gantt-fill {
+  background: linear-gradient(90deg, var(--accent), var(--cyan));
+  color: #04150E;
+  font-weight: 800;
+}
+
+/* 60s Recruiter & Matcher */
+.recruiter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.matcher-textarea {
+  width: 100%;
+  min-height: 120px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 12px;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  resize: vertical;
+}
+
+/* CAD Title Block Footer */
+.cad-footer { padding: 36px 0 48px; background: var(--bg-elevated); }
+.title-block {
+  border: 1.5px solid var(--border-strong);
+  border-radius: 12px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 0.8fr 0.8fr;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  background: var(--bg-card);
+}
+.tb-cell { padding: 12px 14px; border-right: 1px solid var(--border-strong); }
+.tb-cell:last-child { border-right: none; }
+.tb-label { font-size: 9.5px; color: var(--text-dim); text-transform: uppercase; display: block; margin-bottom: 3px; }
+.tb-value { font-weight: 700; color: var(--text); }
+
+/* Modals */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 8, 14, 0.76);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 600px;
+  max-height: 85vh;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+.lightbox-img {
+  max-width: 92vw;
+  max-height: 88vh;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+  .hero-grid, .projects-layout, .lab-grid, .recruiter-grid { grid-template-columns: 1fr; }
+  .pillars-grid, .scripts-grid { grid-template-columns: 1fr 1fr; }
+  .nav-links { display: none; }
+  .title-block { grid-template-columns: 1fr 1fr; }
+  .tb-cell { border-bottom: 1px solid var(--border-strong); }
+}
+@media (max-width: 640px) {
+  .metrics-row, .pillars-grid, .scripts-grid, .sim-grid, .project-meta-grid, .lab-results { grid-template-columns: 1fr; }
+  .gantt-bar-row { grid-template-columns: 1fr; }
+}
