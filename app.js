@@ -700,8 +700,9 @@
     }
   });
 
-  ["openCvModalBtn", "heroCvBtn", "contactCvBtn"].forEach(id => {
-    document.getElementById(id).addEventListener("click", () => cvModal.classList.add("open"));
+  ["openCvModalBtn", "heroCvBtn", "contactCvBtn", "dockCvBtn"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("click", () => cvModal.classList.add("open"));
   });
   document.getElementById("closeCvBtn").addEventListener("click", () => cvModal.classList.remove("open"));
   cvModal.addEventListener("click", e => { if (e.target === cvModal) cvModal.classList.remove("open"); });
