@@ -362,7 +362,7 @@
         <div class="mono" style="font-size:10.5px;color:#A39E93;margin-bottom:8px;">${sc.category}</div>
         <button class="play-badge" data-play="${sc.id}">▶ ${sc.video ? "Play Video Demo" : "Preview Workflow"}</button>
         <div class="mono" style="font-size:10px;color:#736E64;margin-top:10px;">
-          ${sc.video ? "MP4 Demo Ready" : "Drop MP4 in assets/videos/"}
+          ${sc.video ? "MP4 Demo Ready" : "Interactive Simulation Ready"}
         </div>
       </div>
       <div class="script-body">
@@ -539,10 +539,11 @@
       <div class="gantt-bar-row ${exp.id === activeExpId ? "active" : ""}" data-exp="${exp.id}">
         <div>
           <div style="font-weight:700;font-size:13.5px;">${exp.company}</div>
-          <div class="mono" style="font-size:11px;color:var(--text-muted);">${exp.period}</div>
+          <div style="font-size:11.5px;color:var(--accent);font-weight:600;margin-top:1px;">${exp.role}</div>
+          <div class="mono" style="font-size:10.5px;color:var(--text-muted);">${exp.period}</div>
         </div>
-        <div class="gantt-track">
-          <div class="gantt-fill" style="left:${exp.startPct}%;width:${exp.widthPct}%;">${exp.role}</div>
+        <div class="gantt-track" title="${exp.role} — ${exp.company} (${exp.period})">
+          <div class="gantt-fill" style="left:${exp.startPct}%;width:${exp.widthPct}%;">${exp.period.replace(" – ", "–").replace("Present", "Now")}</div>
         </div>
       </div>
     `).join("");

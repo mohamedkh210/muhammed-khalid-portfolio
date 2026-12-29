@@ -13,7 +13,7 @@ window.PORTFOLIO_DATA = {
     phone: "+20 106 635 1854",
     whatsapp: "201066351854",
     email: "mohamedkhaledabdelrasoul@gmail.com",
-    linkedin: "https://www.linkedin.com/", // Update with your exact LinkedIn URL
+    linkedin: "https://www.linkedin.com/in/muham-med-khalid/",
     cv1Page: "assets/cv/Muhammed_Khalid_CV_1Page_ATS.pdf",
     cv2Page: "assets/cv/Muhammed_Khalid_CV_2Page_ATS.pdf",
     degree: "B.Eng. Electrical Power, Machines & Utilities — Benha University (87.5% Excellent)",
